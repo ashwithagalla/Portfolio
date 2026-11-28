@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galla Ashwitha | B.Tech CSE (AI &amp; ML) Portfolio</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-dark: #0369a1;
+      --accent-soft: #e0f2fe;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0.95rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 1.15rem;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: var(--accent-dark);
+    }
+
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .tag-pill {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 3.8vw, 2.5rem);
+      line-height: 1.18;
+      margin-bottom: 0.65rem;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      max-width: 66ch;
+      margin-bottom: 1.25rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-alt);
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.75rem;
+      margin-bottom: 1.75rem;
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      margin-bottom: 1.1rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+    }
+
+    .skill-box h3 {
+      font-size: 0.95rem;
+      color: var(--accent-dark);
+      margin-bottom: 0.4rem;
+    }
+
+    .skill-box p {
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .project-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      background: #fcfcfd;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .project-card h3 {
+      font-size: 1.08rem;
+    }
+
+    .stack {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .project-card ul {
+      padding-left: 1.15rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .project-card li {
+      margin-bottom: 0.35rem;
+    }
+
+    .edu-list {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .edu-item {
+      border-left: 3px solid var(--accent);
+      padding-left: 0.9rem;
+    }
+
+    .edu-header {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      font-weight: 600;
+    }
+
+    .edu-sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .clean-list {
+      list-style: none;
+      display: grid;
+      gap: 0.45rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .clean-list strong {
+      color: var(--text);
+    }
+
+    form {
+      display: grid;
+      gap: 0.85rem;
+      max-width: 540px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: 2px solid #bae6fd;
+      border-color: var(--accent);
+    }
+
+    .form-status {
+      font-size: 0.88rem;
+      color: var(--accent-dark);
+      min-height: 1.2rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      padding-bottom: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#top">Galla Ashwitha</a>
+      <nav>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#credentials">Certifications</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <span class="tag-pill">B.Tech CSE (AI &amp; ML) · Malla Reddy University</span>
+      <h1>Galla Ashwitha</h1>
+      <p class="hero-sub">
+        2nd-year Computer Science &amp; Engineering (AI &amp; ML) student in Hyderabad building
+        web and Android applications, strengthening core DSA and OOP fundamentals, and exploring cloud platforms.
+      </p>
+      <div class="btn-row">
+        <a class="btn" href="#projects">View Projects</a>
+        <a class="btn btn-secondary" href="https://github.com/ashwithagalla" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn btn-secondary" href="https://www.linkedin.com/in/ashwithagalla-appy0722/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+
+    <section id="skills">
+      <h2>Technical &amp; Soft Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>Languages</h3>
+          <p>Java, HTML/CSS, SQL, Python (Working Knowledge)</p>
+        </div>
+        <div class="skill-box">
+          <h3>Core Concepts</h3>
+          <p>Data Structures &amp; Algorithms (DSA), Object-Oriented Programming (OOP), Web Development</p>
+        </div>
+        <div class="skill-box">
+          <h3>Tools &amp; Platforms</h3>
+          <p>VS Code, Git/GitHub, Android Studio, Google Cloud Console</p>
+        </div>
+        <div class="skill-box">
+          <h3>Soft Skills &amp; Languages</h3>
+          <p>Problem Solving, Team Collaboration, Technical Communication · English (Fluent), Telugu (Native), Hindi (Conversational)</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="projects-grid">
+        <article class="project-card">
+          <div class="project-top">
+            <h3>VoiceCare</h3>
+            <span class="stack">Voice · AI Prototype</span>
+          </div>
+          <ul>
+            <li>Built a voice-first outpatient triage web application prototype supporting multilingual communication.</li>
+            <li>Designed to capture spoken symptoms and assist initial patient intake clearly and quickly.</li>
+          </ul>
+        </article>
+
+        <article class="project-card">
+          <div class="project-top">
+            <h3>Canteen Ordering System</h3>
+            <span class="stack">HTML · CSS · JavaScript</span>
+          </div>
+          <ul>
+            <li>Designed and developed a responsive web application to streamline college canteen orders and lower queue waiting times.</li>
+            <li>Integrated digital QR-code payment confirmation, routing validated orders directly to a kitchen dashboard for immediate preparation.</li>
+          </ul>
+        </article>
+
+        <article class="project-card">
+          <div class="project-top">
+            <h3>Transit</h3>
+            <span class="stack">Android · Java</span>
+          </div>
+          <ul>
+            <li>Designed a multi-modal city transit application offering affordable, time-efficient commuting options across local routes.</li>
+            <li>Implemented UI concepts for metro ticket purchasing, real-time bus schedules, and booking cabs, autos, and bikes.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <div class="edu-list">
+        <div class="edu-item">
+          <div class="edu-header">
+            <span>Malla Reddy University — B.Tech in Computer Science &amp; Engineering (AI &amp; ML)</span>
+            <span>July 2025 – May 2029</span>
+          </div>
+          <p class="edu-sub">Current 2nd Year Student (Semester 2-1)</p>
+        </div>
+
+        <div class="edu-item">
+          <div class="edu-header">
+            <span>CareerPoint Junior College — Intermediate (MPC)</span>
+            <span>April 2023 – April 2025</span>
+          </div>
+          <p class="edu-sub">Percentage: 90.2%</p>
+        </div>
+
+        <div class="edu-item">
+          <div class="edu-header">
+            <span>Pallavi Model School — Secondary Schooling (Class X)</span>
+            <span>March 2013 – March 2023</span>
+          </div>
+          <p class="edu-sub">Percentage: 76.6%</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="credentials">
+      <h2>Certifications &amp; Coursework</h2>
+      <div class="two-col">
+        <ul class="clean-list">
+          <li><strong>Google Cloud Computing Foundations</strong> — Google</li>
+          <li><strong>Google Cloud Cybersecurity Basics</strong> — Google</li>
+          <li><strong>Java Programming Course</strong> — CodeChef</li>
+          <li><strong>TCS Data Visualization</strong> — Forage</li>
+        </ul>
+        <ul class="clean-list">
+          <li><strong>IBM Cloud Computing Fundamentals</strong> — IBM</li>
+          <li><strong>Cisco HTML &amp; Web Basics</strong> — Cisco</li>
+          <li><strong>SQL Querying Course</strong> — CodeChef</li>
+          <li><strong>Programming in Java</strong> — NPTEL</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p class="edu-sub" style="margin-bottom: 1rem;">
+        Hyderabad, Telangana · <a href="mailto:ashwithagalla@gmail.com">ashwithagalla@gmail.com</a>
+      </p>
+      <form id="contact-form">
+        <div>
+          <label for="name">Your Name</label>
+          <input id="name" name="name" type="text" placeholder="Enter your name" required />
+        </div>
+        <div>
+          <label for="email">Your Email</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required />
+        </div>
+        <div>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" placeholder="Write your message..." required></textarea>
+        </div>
+        <button class="btn" type="submit">Send Message</button>
+        <p class="form-status" id="form-status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    Galla Ashwitha · Hosted on Amazon S3
+  </footer>
+
+  <script>
+    const form = document.getElementById("contact-form");
+    const statusEl = document.getElementById("form-status");
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      statusEl.textContent = "Form submitted locally (no backend configured yet).";
+      form.reset();
+    });
+  </script>
+</body>
+</html>
